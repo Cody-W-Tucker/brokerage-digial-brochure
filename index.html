@@ -1,0 +1,2733 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Co-Advisory Brochure | Brokerage Specialists x Fit Wealth Advisors
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ===========================================
+           THEME TOKENS
+           Brokerage Specialists design system.
+           Professional financial services aesthetic.
+           =========================================== */
+      :root {
+        /* Primary Brand Colors - Red dominant */
+        --brand-red: #dc2626;
+        --brand-red-dark: #b91c1c;
+        --brand-red-light: #ef4444;
+
+        /* Neutral Colors */
+        --bg-primary: #ffffff;
+        --bg-secondary: #f9fafb;
+        --bg-dark: #111827;
+        --text-primary: #111827;
+        --text-secondary: #4b5563;
+        --text-muted: #6b7280;
+        --text-white: #ffffff;
+
+        /* Accent Colors */
+        --accent-blue: #3b82f6;
+        --accent-gold: #f59e0b;
+        --accent-green: #10b981;
+
+        /* Borders & Shadows */
+        --border-light: #e5e7eb;
+        --border-medium: #d1d5db;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md:
+          0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+        /* Typography */
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-logo: "Cinzel", Georgia, serif;
+        --font-heading: "Bona Nova", Georgia, serif;
+        --font-body: "Inter", system-ui, sans-serif;
+
+        /* Animation */
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --duration-fast: 0.35s;
+        --duration-normal: 0.7s;
+        --duration-slow: 1s;
+      }
+
+      /* ===========================================
+           RESET AND DOCUMENT BASICS
+           =========================================== */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           These styles ensure slides fit exactly in the viewport.
+           =========================================== */
+
+      /* 1. Lock html/body to viewport */
+      html,
+      body {
+        height: 100%;
+        overflow-x: hidden;
+      }
+
+      html {
+        scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
+      }
+
+      /* 2. Each slide = exact viewport height */
+      .slide {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh; /* Dynamic viewport height for mobile browsers */
+        overflow: hidden; /* CRITICAL: Prevent ANY overflow */
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      /* 3. Content container with flex for centering */
+      .slide-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-height: 100%;
+        overflow: hidden; /* Double-protection against overflow */
+        padding: var(--slide-padding);
+      }
+
+      /* 4. ALL typography uses clamp() for responsive scaling */
+      :root {
+        /* Titles scale from mobile to desktop */
+        --title-size: clamp(1.5rem, 5vw, 4rem);
+        --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+        --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+
+        /* Body text */
+        --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+        --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+        /* Spacing scales with viewport */
+        --slide-padding: clamp(1rem, 4vw, 4rem);
+        --content-gap: clamp(0.5rem, 2vw, 2rem);
+        --element-gap: clamp(0.25rem, 1vw, 1rem);
+      }
+
+      /* 5. Cards/containers use viewport-relative max sizes */
+      .card,
+      .container,
+      .content-box {
+        max-width: min(90vw, 1000px);
+        max-height: min(80vh, 700px);
+      }
+
+      /* 6. Lists auto-scale with viewport */
+      .feature-list,
+      .bullet-list {
+        gap: clamp(0.4rem, 1vh, 1rem);
+      }
+
+      .feature-list li,
+      .bullet-list li {
+        font-size: var(--body-size);
+        line-height: 1.4;
+      }
+
+      /* 7. Grids adapt to available space */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        gap: clamp(0.5rem, 1.5vw, 1rem);
+      }
+
+      /* 8. Images constrained to viewport */
+      img,
+      .image-container {
+        max-width: 100%;
+        max-height: min(50vh, 400px);
+        object-fit: contain;
+      }
+
+      /* ===========================================
+           RESPONSIVE BREAKPOINTS
+           Aggressive scaling for smaller viewports
+           =========================================== */
+
+      /* Short viewports (< 700px height) */
+      @media (max-height: 700px) {
+        :root {
+          --slide-padding: clamp(0.75rem, 3vw, 2rem);
+          --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+          --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+          --h2-size: clamp(1rem, 3vw, 1.75rem);
+        }
+      }
+
+      /* Very short viewports (< 600px height) */
+      @media (max-height: 600px) {
+        :root {
+          --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+          --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+          --title-size: clamp(1.1rem, 4vw, 2rem);
+          --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+        }
+
+        /* Hide non-essential elements */
+        .nav-dots,
+        .keyboard-hint,
+        .decorative {
+          display: none;
+        }
+      }
+
+      /* Extremely short (landscape phones, < 500px height) */
+      @media (max-height: 500px) {
+        :root {
+          --slide-padding: clamp(0.4rem, 2vw, 1rem);
+          --title-size: clamp(1rem, 3.5vw, 1.5rem);
+          --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+          --body-size: clamp(0.65rem, 1vw, 0.85rem);
+        }
+      }
+
+      /* Narrow viewports (< 600px width) */
+      @media (max-width: 600px) {
+        :root {
+          --title-size: clamp(1.25rem, 7vw, 2.5rem);
+        }
+
+        /* Stack grids vertically */
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ===========================================
+           REDUCED MOTION
+           Respect user preferences
+           =========================================== */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.2s !important;
+        }
+
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* ===========================================
+           GLOBAL LAYOUT AND ATMOSPHERE
+           Clean, professional financial services aesthetic.
+           =========================================== */
+      body {
+        font-family: var(--font-body);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        line-height: 1.6;
+      }
+
+      main {
+        position: relative;
+      }
+
+      .slide {
+        background: var(--bg-primary);
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .slide.alt-light {
+        background: var(--bg-secondary);
+      }
+
+      /* ===========================================
+           TYPOGRAPHY AND SHARED ELEMENTS
+           =========================================== */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--text-primary);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 600;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+        font-weight: 600;
+      }
+
+      h3 {
+        font-size: clamp(1.1rem, 2vw, 1.5rem);
+        font-weight: 600;
+      }
+
+      p,
+      li,
+      a,
+      span,
+      strong {
+        font-size: var(--body-size);
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      a {
+        color: var(--brand-red);
+        text-decoration: none;
+      }
+
+      code {
+        font-family: "Monaco", "Consolas", monospace;
+        font-size: var(--small-size);
+        padding: 0.15rem 0.45rem;
+        border-radius: 0.25rem;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+      }
+
+      .eyebrow {
+        font-size: clamp(0.7rem, 1vw, 0.85rem);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--brand-red);
+        font-weight: 600;
+      }
+
+      .section-index {
+        position: absolute;
+        top: clamp(1rem, 2vw, 1.75rem);
+        left: clamp(1rem, 2.4vw, 2rem);
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+        color: var(--text-muted);
+        z-index: 4;
+      }
+
+      .deck-title {
+        position: absolute;
+        top: clamp(1rem, 2vw, 1.75rem);
+        right: clamp(1rem, 2.4vw, 2rem);
+        font-size: clamp(0.72rem, 1vw, 0.92rem);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        z-index: 4;
+      }
+
+      .theme-brokerage {
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+      }
+
+      .theme-brokerage .section-index,
+      .theme-brokerage .deck-title {
+        color: var(--text-muted);
+      }
+
+      .theme-brokerage h1,
+      .theme-brokerage h2,
+      .theme-brokerage h3,
+      .theme-brokerage h4 {
+        color: var(--text-primary);
+      }
+
+      .theme-brokerage .hero-emphasis,
+      .theme-brokerage .eyebrow,
+      .theme-brokerage .threshold-value,
+      .theme-brokerage .advisor-role,
+      .theme-brokerage .program-kicker,
+      .theme-brokerage .review-step,
+      .theme-brokerage .contact-kicker,
+      .theme-brokerage .callout-label {
+        color: var(--brand-red);
+      }
+
+      .theme-brokerage .panel,
+      .theme-brokerage .brand-card,
+      .theme-brokerage .threshold-card,
+      .theme-brokerage .advisor-card,
+      .theme-brokerage .program-card,
+      .theme-brokerage .bailey-card,
+      .theme-brokerage .review-card,
+      .theme-brokerage .spotlight-card,
+      .theme-brokerage .contact-card,
+      .theme-brokerage .profile-card,
+      .theme-brokerage .proof-card {
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-lg);
+        border-radius: 1rem;
+      }
+
+      .theme-brokerage .hero-badge {
+        background: var(--brand-red);
+        border-color: var(--brand-red);
+        color: var(--text-white);
+      }
+
+      .theme-brokerage .hero-badge::before,
+      .theme-brokerage .welcome-list li::before,
+      .theme-brokerage .bio-points li::before,
+      .theme-brokerage .review-list li::before {
+        background: var(--brand-red);
+      }
+
+      .theme-brokerage .meta-chip {
+        background: var(--bg-secondary);
+        border-color: var(--border-light);
+        color: var(--text-secondary);
+      }
+
+      .theme-brokerage .keyboard-hint {
+        background: var(--bg-primary);
+        color: var(--text-secondary);
+        border-color: var(--border-light);
+      }
+
+      .theme-fit {
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+      }
+
+      .theme-fit .section-index,
+      .theme-fit .deck-title {
+        color: var(--text-muted);
+      }
+
+      .theme-fit h1,
+      .theme-fit h2,
+      .theme-fit h3,
+      .theme-fit h4 {
+        color: var(--text-primary);
+      }
+
+      .theme-fit .eyebrow,
+      .theme-fit .hero-emphasis,
+      .theme-fit .threshold-value,
+      .theme-fit .advisor-role,
+      .theme-fit .program-kicker,
+      .theme-fit .review-step,
+      .theme-fit .contact-kicker,
+      .theme-fit .callout-label {
+        color: var(--brand-red);
+      }
+
+      .theme-fit .panel,
+      .theme-fit .brand-card,
+      .theme-fit .threshold-card,
+      .theme-fit .advisor-card,
+      .theme-fit .program-card,
+      .theme-fit .bailey-card,
+      .theme-fit .review-card,
+      .theme-fit .spotlight-card,
+      .theme-fit .contact-card,
+      .theme-fit .profile-card,
+      .theme-fit .proof-card,
+      .theme-fit .cta-surface {
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-lg);
+        border-radius: 1rem;
+      }
+
+      .theme-fit .hero-badge {
+        background: var(--brand-red);
+        border-color: var(--brand-red);
+        color: var(--text-white);
+      }
+
+      .theme-fit .hero-badge::before,
+      .theme-fit .welcome-list li::before,
+      .theme-fit .bio-points li::before,
+      .theme-fit .review-list li::before {
+        background: var(--brand-red);
+      }
+
+      .theme-fit .meta-chip {
+        background: var(--bg-secondary);
+        border-color: var(--border-light);
+        color: var(--text-secondary);
+      }
+
+      .supporting-text {
+        color: var(--text-secondary);
+        max-width: 62ch;
+      }
+
+      .accent-text {
+        color: var(--brand-red);
+      }
+
+      .meta-chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.4rem, 1vw, 0.8rem);
+      }
+
+      .meta-chip {
+        border: 1px solid var(--border-light);
+        background: var(--bg-secondary);
+        border-radius: 999px;
+        padding: clamp(0.4rem, 0.9vw, 0.65rem) clamp(0.7rem, 1.6vw, 1rem);
+        color: var(--text-secondary);
+        font-size: var(--small-size);
+      }
+
+      .panel,
+      .comparison-card,
+      .service-card,
+      .profile-card,
+      .proof-card,
+      .flow-card,
+      .cta-surface,
+      .contact-card,
+      .history-card {
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        border-radius: clamp(1rem, 2vw, 1.6rem);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .bullet-list {
+        display: grid;
+        gap: clamp(0.45rem, 1vh, 0.85rem);
+      }
+
+      .bullet-list li {
+        padding-left: clamp(1rem, 2vw, 1.4rem);
+        position: relative;
+      }
+
+      .bullet-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: clamp(0.45rem, 0.9vw, 0.55rem);
+        width: clamp(0.38rem, 0.8vw, 0.5rem);
+        height: clamp(0.38rem, 0.8vw, 0.5rem);
+        border-radius: 50%;
+        background: var(--brand-red);
+      }
+
+      .progress-bar {
+        position: fixed;
+        inset: 0 auto auto 0;
+        height: 0.3rem;
+        width: 0;
+        background: var(--brand-red);
+        z-index: 100;
+        transition: width var(--duration-fast) ease;
+      }
+
+      .nav-dots {
+        position: fixed;
+        right: clamp(0.75rem, 2vw, 1.5rem);
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.45rem, 1vh, 0.8rem);
+        z-index: 90;
+      }
+
+      .nav-dot {
+        width: clamp(0.55rem, 1vw, 0.8rem);
+        height: clamp(0.55rem, 1vw, 0.8rem);
+        border-radius: 999px;
+        border: 1px solid var(--border-medium);
+        background: var(--bg-secondary);
+        cursor: pointer;
+        transition:
+          transform var(--duration-fast) var(--ease-out-expo),
+          background var(--duration-fast) ease,
+          border-color var(--duration-fast) ease;
+      }
+
+      .nav-dot.active {
+        transform: scale(1.35);
+        background: var(--brand-red);
+        border-color: var(--brand-red);
+      }
+
+      .keyboard-hint {
+        position: fixed;
+        left: 50%;
+        bottom: clamp(0.75rem, 2vh, 1.5rem);
+        transform: translateX(-50%);
+        padding: clamp(0.35rem, 0.8vw, 0.55rem) clamp(0.7rem, 1.5vw, 1rem);
+        border-radius: 999px;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        font-size: var(--small-size);
+        color: var(--text-secondary);
+        z-index: 90;
+      }
+
+      /* ===========================================
+           REVEAL ANIMATIONS
+           IntersectionObserver adds .visible on entry.
+           =========================================== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(clamp(1rem, 2vw, 1.8rem));
+        transition:
+          opacity var(--duration-normal) var(--ease-out-expo),
+          transform var(--duration-normal) var(--ease-out-expo);
+      }
+
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(clamp(-1rem, -2vw, -1.8rem));
+        transition:
+          opacity var(--duration-normal) var(--ease-out-expo),
+          transform var(--duration-normal) var(--ease-out-expo);
+      }
+
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.94);
+        transition:
+          opacity var(--duration-normal) var(--ease-out-expo),
+          transform var(--duration-normal) var(--ease-out-expo);
+      }
+
+      .slide.visible .reveal,
+      .slide.visible .reveal-left,
+      .slide.visible .reveal-scale {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+
+      .delay-1 {
+        transition-delay: 0.1s;
+      }
+      .delay-2 {
+        transition-delay: 0.2s;
+      }
+      .delay-3 {
+        transition-delay: 0.3s;
+      }
+      .delay-4 {
+        transition-delay: 0.4s;
+      }
+      .delay-5 {
+        transition-delay: 0.5s;
+      }
+
+      /* ===========================================
+           HERO SLIDE
+           Opening slide frames the brochure as a premium overview.
+           =========================================== */
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.8fr);
+        gap: clamp(1rem, 3vw, 2.5rem);
+        align-items: stretch;
+        max-width: min(94vw, 1200px);
+        margin: 0 auto;
+      }
+
+      .hero-copy {
+        display: grid;
+        align-content: center;
+        gap: clamp(0.9rem, 2vh, 1.3rem);
+      }
+
+      .hero-title span {
+        display: block;
+      }
+
+      .hero-emphasis {
+        color: var(--brand-red);
+      }
+
+      .hero-quote {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        max-width: 32ch;
+        color: rgba(247, 251, 255, 0.92);
+      }
+
+      .hero-panel {
+        padding: clamp(1.15rem, 2vw, 1.6rem);
+        display: grid;
+        gap: clamp(0.85rem, 1.5vh, 1.15rem);
+        align-content: space-between;
+        position: relative;
+        overflow: hidden;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-light);
+      }
+
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: auto auto 0 0;
+        width: clamp(9rem, 18vw, 13rem);
+        height: clamp(9rem, 18vw, 13rem);
+        background: radial-gradient(
+          circle,
+          rgba(220, 38, 38, 0.1),
+          transparent 70%
+        );
+        transform: translate(-18%, 22%);
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: max-content;
+        padding: clamp(0.45rem, 0.9vw, 0.65rem) clamp(0.7rem, 1.3vw, 0.95rem);
+        border-radius: 999px;
+        background: var(--brand-red);
+        font-size: var(--small-size);
+        color: var(--text-white);
+        font-weight: 500;
+      }
+
+      .hero-badge::before {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--text-white);
+      }
+
+      .metric-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(0.55rem, 1vw, 0.85rem);
+      }
+
+      .metric-pill {
+        padding: clamp(0.75rem, 1vw, 0.95rem);
+        border-radius: 1rem;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-light);
+      }
+
+      .metric-pill strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+        color: var(--text-primary);
+        margin-bottom: 0.2rem;
+      }
+
+      .metric-pill span {
+        display: block;
+        color: var(--text-secondary);
+        font-size: var(--small-size);
+      }
+
+      /* ===========================================
+           WHY US COMPARISON SLIDE
+           =========================================== */
+      .comparison-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(1rem, 3vw, 2.5rem);
+        max-width: min(96vw, 1180px);
+        margin: 0 auto;
+        align-items: center;
+      }
+
+      .comparison-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.8rem, 1.6vw, 1.2rem);
+      }
+
+      .comparison-card {
+        padding: clamp(1rem, 1.8vw, 1.35rem);
+        display: grid;
+        gap: clamp(0.55rem, 1vh, 0.8rem);
+      }
+
+      .comparison-card.is-alert {
+        background: rgba(254, 226, 226, 0.5);
+        border: 1px solid rgba(220, 38, 38, 0.2);
+      }
+
+      .comparison-card.is-trust {
+        background: rgba(219, 234, 254, 0.5);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .hero-quote {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        max-width: 32ch;
+        color: var(--text-secondary);
+      }
+
+      .slide.alt-light .comparison-card.is-alert {
+        background: linear-gradient(
+          180deg,
+          rgba(239, 106, 91, 0.16),
+          rgba(255, 255, 255, 0.88)
+        );
+      }
+
+      .comparison-card.is-trust {
+        background: linear-gradient(
+          180deg,
+          rgba(95, 168, 255, 0.16),
+          rgba(9, 17, 31, 0.92)
+        );
+      }
+
+      .slide.alt-light .comparison-card.is-trust {
+        background: linear-gradient(
+          180deg,
+          rgba(95, 168, 255, 0.18),
+          rgba(255, 255, 255, 0.88)
+        );
+      }
+
+      .comparison-label {
+        font-size: var(--small-size);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-secondary);
+      }
+
+      .callout-line {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding-top: clamp(0.7rem, 1vh, 0.95rem);
+        border-top: 1px solid var(--border-light);
+      }
+
+      .callout-label {
+        font-family: var(--font-display);
+        font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+        color: var(--brand-red);
+      }
+
+      /* ===========================================
+           HISTORY SLIDE
+           Timeline becomes a responsive card row.
+           =========================================== */
+      .history-layout {
+        max-width: min(94vw, 1180px);
+        margin: 0 auto;
+        display: grid;
+        gap: clamp(1rem, 2vh, 1.5rem);
+      }
+
+      .history-track {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.75rem, 1.2vw, 1rem);
+      }
+
+      .history-card {
+        padding: clamp(0.9rem, 1.5vw, 1.2rem);
+        display: grid;
+        gap: clamp(0.45rem, 0.8vh, 0.65rem);
+        position: relative;
+      }
+
+      .history-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 0.22rem;
+        background: var(--brand-red);
+        border-radius: 999px;
+      }
+
+      .history-year {
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+        color: var(--brand-red);
+      }
+
+      .history-quote {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: clamp(1rem, 2vw, 1.6rem);
+        align-items: center;
+        padding: clamp(1rem, 2vw, 1.4rem);
+      }
+
+      .quote-mark {
+        font-family: var(--font-display);
+        font-size: clamp(4rem, 10vw, 7rem);
+        line-height: 0.8;
+        color: rgba(220, 38, 38, 0.15);
+      }
+
+      /* ===========================================
+           COLOR OF MONEY PROCESS SLIDE
+           =========================================== */
+      .process-layout {
+        display: grid;
+        grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(1rem, 3vw, 2.5rem);
+        align-items: center;
+        max-width: min(95vw, 1160px);
+        margin: 0 auto;
+      }
+
+      .risk-wheel-wrap {
+        display: grid;
+        place-items: center;
+        gap: clamp(0.8rem, 1.5vh, 1rem);
+      }
+
+      .risk-wheel {
+        width: min(36vw, 20rem);
+        height: min(36vw, 20rem);
+        max-width: 20rem;
+        max-height: 20rem;
+        border-radius: 50%;
+        background: conic-gradient(
+          #10b981 0deg 70deg,
+          #84cc16 70deg 135deg,
+          #f59e0b 135deg 220deg,
+          #f97316 220deg 300deg,
+          #dc2626 300deg 360deg
+        );
+        position: relative;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .risk-wheel::before {
+        content: "";
+        position: absolute;
+        inset: 16%;
+        border-radius: 50%;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+      }
+
+      .risk-wheel::after {
+        content: "Match";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+        color: var(--text-primary);
+      }
+
+      .pointer {
+        position: absolute;
+        width: 44%;
+        height: 0.32rem;
+        background: linear-gradient(90deg, transparent, var(--brand-red));
+        top: calc(50% - 0.16rem);
+        left: 50%;
+        transform-origin: left center;
+        transform: rotate(26deg);
+      }
+
+      .pointer::after {
+        content: "";
+        position: absolute;
+        right: -0.2rem;
+        top: calc(50% - 0.38rem);
+        border-left: 0.9rem solid var(--brand-red);
+        border-top: 0.38rem solid transparent;
+        border-bottom: 0.38rem solid transparent;
+      }
+
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.75rem, 1.5vw, 1.1rem);
+      }
+
+      .step-card {
+        padding: clamp(0.95rem, 1.6vw, 1.2rem);
+        border-radius: 1.1rem;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-light);
+      }
+
+      .step-index {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(1.8rem, 3vw, 2.2rem);
+        height: clamp(1.8rem, 3vw, 2.2rem);
+        border-radius: 50%;
+        margin-bottom: 0.55rem;
+        font-family: var(--font-display);
+        font-size: var(--small-size);
+        background: var(--brand-red);
+        color: var(--text-white);
+      }
+
+      /* ===========================================
+           SERVICES SLIDE
+           =========================================== */
+      .services-layout {
+        max-width: min(95vw, 1180px);
+        margin: 0 auto;
+        display: grid;
+        gap: clamp(1rem, 2vh, 1.45rem);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.8rem, 1.4vw, 1rem);
+      }
+
+      .service-card {
+        padding: clamp(1rem, 1.8vw, 1.35rem);
+        display: grid;
+        gap: clamp(0.5rem, 1vh, 0.8rem);
+        min-height: clamp(12rem, 28vh, 15rem);
+      }
+
+      .service-kicker {
+        font-size: var(--small-size);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--brand-red);
+        font-weight: 600;
+      }
+
+      .service-highlight {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(14rem, 0.7fr);
+        gap: clamp(0.8rem, 1.4vw, 1rem);
+      }
+
+      .highlight-bar {
+        padding: clamp(1rem, 1.8vw, 1.3rem);
+        border-radius: 1.2rem;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-light);
+      }
+
+      /* ===========================================
+           TEAM AND PROOF SLIDE
+           =========================================== */
+      .avatar {
+        width: clamp(2.7rem, 4vw, 3.3rem);
+        height: clamp(2.7rem, 4vw, 3.3rem);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--brand-red);
+        font-family: var(--font-display);
+        font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+        color: var(--text-white);
+      }
+
+      .proof-figure {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 3vw, 2.5rem);
+        color: var(--brand-red);
+      }
+
+      /* ===========================================
+           PERSONALIZED JOURNEY SLIDE
+           =========================================== */
+      .flow-index {
+        font-size: var(--small-size);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--brand-red);
+        font-weight: 600;
+      }
+
+      .flow-card::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: calc(-1 * clamp(0.6rem, 1vw, 0.8rem));
+        width: clamp(0.8rem, 1.3vw, 1rem);
+        height: 1px;
+        background: var(--border-medium);
+      }
+
+      .service-highlight {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(14rem, 0.7fr);
+        gap: clamp(0.8rem, 1.4vw, 1rem);
+      }
+
+      .highlight-bar {
+        padding: clamp(1rem, 1.8vw, 1.3rem);
+        border-radius: 1.2rem;
+        background: linear-gradient(
+          135deg,
+          rgba(95, 168, 255, 0.16),
+          rgba(239, 106, 91, 0.16)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      /* ===========================================
+           TEAM AND PROOF SLIDE
+           =========================================== */
+      .team-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(1rem, 3vw, 2rem);
+        max-width: min(95vw, 1180px);
+        margin: 0 auto;
+        align-items: start;
+      }
+
+      .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.8rem, 1.4vw, 1rem);
+      }
+
+      .profile-card {
+        padding: clamp(0.95rem, 1.6vw, 1.2rem);
+        display: grid;
+        gap: clamp(0.55rem, 1vh, 0.8rem);
+      }
+
+      .avatar {
+        width: clamp(2.7rem, 4vw, 3.3rem);
+        height: clamp(2.7rem, 4vw, 3.3rem);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(95, 168, 255, 0.32),
+          rgba(239, 106, 91, 0.32)
+        );
+        font-family: var(--font-display);
+        font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+      }
+
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.8rem, 1.3vw, 1rem);
+      }
+
+      .proof-card {
+        padding: clamp(1rem, 1.7vw, 1.2rem);
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .proof-figure {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 3vw, 2.5rem);
+        color: var(--accent-blue);
+      }
+
+      /* ===========================================
+           PERSONALIZED JOURNEY SLIDE
+           =========================================== */
+      .journey-layout {
+        max-width: min(95vw, 1180px);
+        margin: 0 auto;
+        display: grid;
+        gap: clamp(1rem, 2vh, 1.4rem);
+      }
+
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.8rem, 1.3vw, 1rem);
+      }
+
+      .flow-card {
+        padding: clamp(1rem, 1.7vw, 1.2rem);
+        display: grid;
+        gap: clamp(0.45rem, 0.8vh, 0.7rem);
+        position: relative;
+      }
+
+      .flow-card::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: calc(-1 * clamp(0.6rem, 1vw, 0.8rem));
+        width: clamp(0.8rem, 1.3vw, 1rem);
+        height: 1px;
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .flow-card:last-child::after {
+        display: none;
+      }
+
+      .flow-index {
+        font-size: var(--small-size);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--accent-gold);
+      }
+
+      /* ===========================================
+           CLOSING SLIDE
+           Final CTA and disclosure-ready area.
+           =========================================== */
+      .closing-layout {
+        max-width: min(95vw, 1180px);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+        gap: clamp(1rem, 3vw, 2.4rem);
+        align-items: stretch;
+      }
+
+      .cta-surface {
+        padding: clamp(1.2rem, 2.1vw, 1.7rem);
+        display: grid;
+        gap: clamp(0.9rem, 1.6vh, 1.2rem);
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.7rem, 1vw, 0.9rem);
+      }
+
+      .action-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: clamp(9rem, 16vw, 12rem);
+        padding: clamp(0.7rem, 1vw, 0.95rem) clamp(1rem, 1.7vw, 1.4rem);
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        transition:
+          transform var(--duration-fast) var(--ease-out-expo),
+          box-shadow var(--duration-fast) ease,
+          background var(--duration-fast) ease;
+      }
+
+      .action-button.primary {
+        background: var(--brand-red);
+        color: var(--text-white);
+        box-shadow: var(--shadow-md);
+      }
+
+      .action-button.primary:hover {
+        background: var(--brand-red-dark);
+        color: var(--text-white);
+        transform: translateY(-0.2rem);
+      }
+
+      .action-button.secondary {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+      }
+
+      .action-button.secondary:hover {
+        background: var(--brand-red);
+        color: var(--text-white);
+        border-color: var(--brand-red);
+        transform: translateY(-0.2rem);
+      }
+
+      .disclosure-note {
+        padding-top: clamp(0.7rem, 1vh, 0.95rem);
+        border-top: 1px solid var(--border-light);
+        font-size: var(--small-size);
+        color: var(--text-muted);
+      }
+
+      /* ===========================================
+           CO-ADVISORY BROCHURE COMPONENTS
+           Shared modules for the revised four-page brochure.
+           =========================================== */
+      .co-brand-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.8rem, 1.3vw, 1rem);
+      }
+
+      .brand-card {
+        flex: 1 1 14rem;
+        padding: clamp(0.95rem, 1.7vw, 1.2rem);
+        border-radius: 1.15rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+
+      .brand-card strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(1rem, 1.8vw, 1.35rem);
+        margin-bottom: 0.3rem;
+      }
+
+      .welcome-list,
+      .bio-points,
+      .review-list {
+        display: grid;
+        gap: clamp(0.45rem, 0.9vh, 0.7rem);
+      }
+
+      .welcome-list li,
+      .bio-points li,
+      .review-list li {
+        padding-left: clamp(1rem, 2vw, 1.4rem);
+        position: relative;
+      }
+
+      .welcome-list li::before,
+      .bio-points li::before,
+      .review-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: clamp(0.45rem, 0.9vw, 0.55rem);
+        width: clamp(0.38rem, 0.8vw, 0.48rem);
+        height: clamp(0.38rem, 0.8vw, 0.48rem);
+        border-radius: 50%;
+        background: var(--brand-red);
+      }
+
+      .threshold-card,
+      .advisor-card,
+      .program-card,
+      .bailey-card,
+      .review-card,
+      .spotlight-card {
+        padding: clamp(1rem, 1.8vw, 1.3rem);
+        border-radius: 1.2rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+
+      .spotlight-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-light);
+      }
+
+      .threshold-value,
+      .review-kicker {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(1.45rem, 3vw, 2.2rem);
+        color: var(--brand-red);
+        margin-bottom: 0.25rem;
+      }
+
+      .advisor-role,
+      .program-kicker,
+      .review-step,
+      .contact-kicker {
+        font-size: var(--small-size);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--brand-red);
+        margin-bottom: 0.45rem;
+        font-weight: 600;
+      }
+
+      .utility-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: clamp(2rem, 4vh, 2.4rem);
+        padding: clamp(0.45rem, 0.9vw, 0.65rem) clamp(0.8rem, 1.6vw, 1.1rem);
+        border-radius: 0.8rem;
+        font-size: var(--small-size);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--brand-red);
+        color: var(--text-white);
+      }
+
+      .brokerage-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(0.8rem, 1.4vw, 1rem);
+        padding: clamp(0.9rem, 1.5vw, 1.1rem) clamp(1rem, 2vw, 1.4rem);
+        border-radius: 1rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+
+      .brand-mark strong {
+        display: block;
+        font-family: var(--font-logo);
+        font-size: clamp(1rem, 1.8vw, 1.3rem);
+        color: var(--text-primary);
+      }
+
+      .brand-mark span {
+        display: block;
+        font-size: var(--small-size);
+        color: var(--text-secondary);
+      }
+
+      .brokerage-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.4rem, 0.8vw, 0.6rem);
+        justify-content: flex-end;
+      }
+
+      .brokerage-nav span {
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        font-size: var(--small-size);
+      }
+
+      .website-line {
+        font-size: var(--small-size);
+        color: var(--text-secondary);
+      }
+
+      .contact-stack {
+        display: grid;
+        gap: clamp(0.75rem, 1.1vh, 0.95rem);
+      }
+
+      .contact-card {
+        padding: clamp(0.95rem, 1.6vw, 1.15rem);
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .disclosure-note {
+        padding-top: clamp(0.7rem, 1vh, 0.95rem);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: var(--small-size);
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      /* ===========================================
+           CO-ADVISORY BROCHURE COMPONENTS
+           Shared modules for the revised four-page brochure.
+           =========================================== */
+      .co-brand-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.8rem, 1.3vw, 1rem);
+      }
+
+      .brand-card {
+        flex: 1 1 14rem;
+        padding: clamp(0.95rem, 1.7vw, 1.2rem);
+        border-radius: 1.15rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .slide.alt-light .brand-card {
+        background: rgba(255, 255, 255, 0.76);
+        border-color: rgba(32, 74, 119, 0.12);
+      }
+
+      .brand-card strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(1rem, 1.8vw, 1.35rem);
+        margin-bottom: 0.3rem;
+      }
+
+      .welcome-list,
+      .bio-points,
+      .review-list {
+        display: grid;
+        gap: clamp(0.45rem, 0.9vh, 0.7rem);
+      }
+
+      .welcome-list li,
+      .bio-points li,
+      .review-list li {
+        padding-left: clamp(1rem, 2vw, 1.4rem);
+        position: relative;
+      }
+
+      .welcome-list li::before,
+      .bio-points li::before,
+      .review-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: clamp(0.45rem, 0.9vw, 0.55rem);
+        width: clamp(0.38rem, 0.8vw, 0.48rem);
+        height: clamp(0.38rem, 0.8vw, 0.48rem);
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-red)
+        );
+      }
+
+      .threshold-card,
+      .advisor-card,
+      .program-card,
+      .bailey-card,
+      .review-card,
+      .spotlight-card {
+        padding: clamp(1rem, 1.8vw, 1.3rem);
+        border-radius: 1.2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .slide.alt-light .threshold-card,
+      .slide.alt-light .advisor-card,
+      .slide.alt-light .program-card,
+      .slide.alt-light .bailey-card,
+      .slide.alt-light .review-card,
+      .slide.alt-light .spotlight-card {
+        background: rgba(255, 255, 255, 0.82);
+        border-color: rgba(32, 74, 119, 0.12);
+      }
+
+      .advisory-grid,
+      .program-grid,
+      .bailey-grid,
+      .review-grid,
+      .contact-grid {
+        display: grid;
+        gap: clamp(0.8rem, 1.4vw, 1rem);
+      }
+
+      .advisory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .program-grid,
+      .review-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .bailey-grid,
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spotlight-card {
+        background: linear-gradient(
+          135deg,
+          rgba(95, 168, 255, 0.18),
+          rgba(240, 191, 108, 0.12)
+        );
+      }
+
+      .slide.alt-light .spotlight-card {
+        background: linear-gradient(
+          135deg,
+          rgba(95, 168, 255, 0.16),
+          rgba(240, 191, 108, 0.18)
+        );
+      }
+
+      .threshold-value,
+      .review-kicker {
+        display: block;
+        font-family: var(--font-display);
+        font-size: clamp(1.45rem, 3vw, 2.2rem);
+        color: var(--accent-blue);
+        margin-bottom: 0.25rem;
+      }
+
+      .advisor-role,
+      .program-kicker,
+      .review-step,
+      .contact-kicker {
+        font-size: var(--small-size);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--accent-red);
+        margin-bottom: 0.45rem;
+      }
+
+      .split-note {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.8fr);
+        gap: clamp(0.8rem, 1.6vw, 1rem);
+      }
+
+      .website-line {
+        font-size: var(--small-size);
+        color: var(--text-secondary);
+      }
+
+      .page-stack {
+        display: grid;
+        gap: clamp(0.85rem, 1.4vh, 1rem);
+        height: 100%;
+      }
+
+      .utility-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: clamp(2rem, 4vh, 2.4rem);
+        padding: clamp(0.45rem, 0.9vw, 0.65rem) clamp(0.8rem, 1.6vw, 1.1rem);
+        border-radius: 0.8rem;
+        font-size: var(--small-size);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--brand-red);
+        color: var(--text-white);
+      }
+
+      .brokerage-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(0.8rem, 1.4vw, 1rem);
+        padding: clamp(0.9rem, 1.5vw, 1.1rem) clamp(1rem, 2vw, 1.4rem);
+        border-radius: 1rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+
+      .brand-mark strong {
+        display: block;
+        font-family: var(--font-logo);
+        font-size: clamp(1rem, 1.8vw, 1.3rem);
+        color: var(--text-primary);
+      }
+
+      .brand-mark span {
+        display: block;
+        font-size: var(--small-size);
+        color: var(--text-secondary);
+      }
+
+      .brokerage-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(0.4rem, 0.8vw, 0.6rem);
+        justify-content: flex-end;
+      }
+
+      .brokerage-nav span {
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        font-size: var(--small-size);
+      }
+
+      /* ===========================================
+           SMALL SCREEN ADJUSTMENTS
+           Collapse multi-column layouts before overflow happens.
+           =========================================== */
+      @media (max-width: 980px) {
+        .hero-layout,
+        .comparison-layout,
+        .process-layout,
+        .team-layout,
+        .closing-layout,
+        .service-highlight {
+          grid-template-columns: 1fr;
+        }
+
+        .history-track,
+        .services-grid,
+        .flow-grid,
+        .program-grid,
+        .review-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .flow-card:nth-child(2)::after,
+        .flow-card:nth-child(4)::after {
+          display: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .comparison-grid,
+        .history-track,
+        .process-steps,
+        .services-grid,
+        .profile-grid,
+        .proof-grid,
+        .flow-grid,
+        .metric-strip,
+        .advisory-grid,
+        .program-grid,
+        .bailey-grid,
+        .review-grid,
+        .contact-grid,
+        .split-note {
+          grid-template-columns: 1fr;
+        }
+
+        .brokerage-header {
+          display: grid;
+          align-items: flex-start;
+        }
+
+        .brokerage-nav {
+          justify-content: flex-start;
+        }
+
+        .risk-wheel {
+          width: min(54vw, 16rem);
+          height: min(54vw, 16rem);
+        }
+
+        .flow-card::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===========================================
+         GLOBAL PROGRESS AND NAVIGATION
+         Fixed helpers for scanning the brochure.
+         =========================================== -->
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+    <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+    <div class="keyboard-hint">Arrow keys, space, scroll, or swipe</div>
+
+    <main>
+      <!-- ===========================================
+             PAGE 1: WELCOME
+             Simple, elegant opening with Todd and Bailey photo.
+             =========================================== -->
+      <section class="slide theme-brokerage visible" data-title="Welcome">
+        <div class="section-index">01</div>
+        <div class="deck-title">Co-Advisory Brochure</div>
+        <div class="slide-content">
+          <div
+            class="hero-layout"
+            style="
+              grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.9fr);
+              align-items: center;
+            "
+          >
+            <div class="hero-copy">
+              <h1 class="hero-title reveal">
+                <span style="font-size: clamp(1.8rem, 4vw, 3.2rem)"
+                  >Welcome</span
+                >
+                <span
+                  class="hero-emphasis"
+                  style="
+                    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+                    margin-top: 0.5rem;
+                  "
+                  >Brokerage Specialists</span
+                >
+              </h1>
+              <p class="hero-quote reveal delay-1">
+                A shared advisory relationship built for what comes next. As
+                Todd transitions the business over the next several years, this
+                co-advisory structure is designed to give clients continuity,
+                expanded planning depth, and a clear investment path.
+              </p>
+              <p
+                class="reveal delay-2"
+                style="
+                  color: var(--text-secondary);
+                  font-size: var(--small-size);
+                  margin-top: 1rem;
+                "
+              >
+                Co-advising with Fit Wealth Advisors
+              </p>
+            </div>
+
+            <aside
+              class="reveal-scale delay-1"
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <img
+                src="assets/todd-and-bailey.jpg"
+                alt="Todd and Bailey"
+                style="
+                  max-height: min(70vh, 600px);
+                  width: 100%;
+                  object-fit: contain;
+                  border-radius: 1rem;
+                  box-shadow: var(--shadow-lg);
+                "
+              />
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================
+             PAGE 2: THE WRECK AND THE PROMISE
+             Todd's story of resilience and commitment to client futures.
+             =========================================== -->
+      <section class="slide alt-light theme-fit" data-title="The Wreck">
+        <div class="section-index">02</div>
+        <div class="deck-title">Our Story</div>
+        <div class="slide-content">
+          <div
+            class="hero-layout"
+            style="
+              grid-template-columns: minmax(20rem, 0.95fr) minmax(0, 1fr);
+              align-items: center;
+              gap: clamp(2rem, 4vw, 3rem);
+            "
+          >
+            <aside
+              class="reveal"
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <img
+                src="assets/todds-wreck.jpg"
+                alt="Todd's car wreck"
+                style="
+                  max-height: min(65vh, 550px);
+                  width: 100%;
+                  object-fit: contain;
+                  border-radius: 1rem;
+                  box-shadow: var(--shadow-lg);
+                "
+              />
+            </aside>
+
+            <div class="hero-copy" style="padding-left: clamp(1rem, 2vw, 2rem)">
+              <p class="eyebrow reveal">Our story</p>
+              <h1
+                class="hero-title reveal delay-1"
+                style="font-size: clamp(1.6rem, 3.5vw, 2.4rem)"
+              >
+                A moment that changed everything
+              </h1>
+              <p class="hero-quote reveal delay-2" style="margin-top: 1rem">
+                After a serious car wreck, Todd faced a profound realization. He
+                had spent decades building trust with clients—but what would
+                happen to them if something happened to him?
+              </p>
+
+              <div
+                class="reveal delay-3"
+                style="
+                  margin-top: clamp(1.2rem, 2.5vh, 1.8rem);
+                  display: grid;
+                  gap: clamp(1rem, 2vh, 1.5rem);
+                "
+              >
+                <div style="display: flex; align-items: flex-start; gap: 1rem">
+                  <span style="font-size: clamp(1.5rem, 2.5vw, 2rem)">🛡️</span>
+                  <div>
+                    <h3 style="font-size: clamp(1rem, 1.5vw, 1.3rem)">
+                      Ensuring Client Safety
+                    </h3>
+                    <p class="supporting-text">
+                      Driven to protect his clients' futures, Todd sought out
+                      Fit Wealth Advisors—a team that shares his commitment to
+                      fiduciary care and client-first service.
+                    </p>
+                  </div>
+                </div>
+
+                <div style="display: flex; align-items: flex-start; gap: 1rem">
+                  <span style="font-size: clamp(1.5rem, 2.5vw, 2rem)">👥</span>
+                  <div>
+                    <h3 style="font-size: clamp(1rem, 1.5vw, 1.3rem)">
+                      The Next Generation
+                    </h3>
+                    <p class="supporting-text">
+                      Todd counts on his daughter Bailey to help run the firm.
+                      Together with Fit Wealth Advisors, they're building a
+                      structure designed to serve clients for generations to
+                      come.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================
+             PAGE 3: SHAWN, AMANDA, AND GRADIENT
+             Fit Wealth leadership page with photos.
+             =========================================== -->
+      <section class="slide alt-light theme-fit" data-title="Shawn & Amanda">
+        <div class="section-index">03</div>
+        <div class="deck-title">Shawn, Amanda, and Gradient</div>
+        <div class="slide-content">
+          <div
+            style="
+              max-width: min(95vw, 1180px);
+              margin: 0 auto;
+              display: grid;
+              gap: clamp(1rem, 2vh, 1.5rem);
+            "
+          >
+            <div class="reveal">
+              <p class="eyebrow">Meet your co-advisory team</p>
+              <h2
+                style="
+                  font-size: clamp(1.5rem, 3vw, 2.4rem);
+                  margin-top: 0.5rem;
+                "
+              >
+                Shawn and Amanda bring planning depth, accountability, and a
+                modern annual review rhythm.
+              </h2>
+            </div>
+
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: clamp(1rem, 2vw, 2rem);
+              "
+            >
+              <article
+                class="reveal delay-1"
+                style="
+                  background: var(--bg-primary);
+                  border: 1px solid var(--border-light);
+                  border-radius: 1rem;
+                  padding: clamp(1rem, 2vw, 1.5rem);
+                  box-shadow: var(--shadow-md);
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    gap: clamp(1rem, 2vw, 1.5rem);
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                  "
+                >
+                  <img
+                    src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156535670/settings_images/d0562-3001-208-08-bb7348e8a4_Shawn_Profile.png"
+                    alt="Shawn Hanquist"
+                    style="
+                      width: 100%;
+                      max-width: 200px;
+                      border-radius: 50%;
+                      aspect-ratio: 1;
+                      object-fit: cover;
+                      box-shadow: var(--shadow-md);
+                    "
+                  />
+                  <div>
+                    <p
+                      style="
+                        font-size: var(--small-size);
+                        text-transform: uppercase;
+                        letter-spacing: 0.12em;
+                        color: var(--brand-red);
+                        font-weight: 600;
+                      "
+                    >
+                      Shawn Hanquist, CFP
+                    </p>
+                    <h3
+                      style="
+                        font-size: clamp(1rem, 1.8vw, 1.3rem);
+                        margin-top: 0.3rem;
+                      "
+                    >
+                      Strategy & Performance Oversight
+                    </h3>
+                    <p
+                      class="supporting-text"
+                      style="margin-top: 0.5rem; font-size: var(--small-size)"
+                    >
+                      More than 20 years in financial services, specializing in
+                      making wealth-building simple and effective.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="reveal delay-2"
+                style="
+                  background: var(--bg-primary);
+                  border: 1px solid var(--border-light);
+                  border-radius: 1rem;
+                  padding: clamp(1rem, 2vw, 1.5rem);
+                  box-shadow: var(--shadow-md);
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    gap: clamp(1rem, 2vw, 1.5rem);
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                  "
+                >
+                  <img
+                    src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2156535670/settings_images/1cbf33-08a4-25c1-e8ad-415c413ffe2_ba3ae6df-2e5a-4d57-9a59-18ed2d3919e5.png"
+                    alt="Amanda Hanquist"
+                    style="
+                      width: 100%;
+                      max-width: 200px;
+                      border-radius: 50%;
+                      aspect-ratio: 1;
+                      object-fit: cover;
+                      box-shadow: var(--shadow-md);
+                    "
+                  />
+                  <div>
+                    <p
+                      style="
+                        font-size: var(--small-size);
+                        text-transform: uppercase;
+                        letter-spacing: 0.12em;
+                        color: var(--brand-red);
+                        font-weight: 600;
+                      "
+                    >
+                      Amanda Hanquist
+                    </p>
+                    <h3
+                      style="
+                        font-size: clamp(1rem, 1.8vw, 1.3rem);
+                        margin-top: 0.3rem;
+                      "
+                    >
+                      Retirement & Wealth Planning
+                    </h3>
+                    <p
+                      class="supporting-text"
+                      style="margin-top: 0.5rem; font-size: var(--small-size)"
+                    >
+                      More than 18 years of experience, focusing on investment
+                      management, tax-aware strategy, and client-first
+                      listening.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div
+              class="reveal delay-3"
+              style="
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-light);
+                border-radius: 1rem;
+                padding: clamp(1rem, 2vw, 1.2rem);
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: clamp(1rem, 2vw, 1.5rem);
+              "
+            >
+              <div>
+                <p
+                  style="
+                    font-size: var(--small-size);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    color: var(--brand-red);
+                    font-weight: 600;
+                  "
+                >
+                  Gradient Investments
+                </p>
+                <p
+                  class="supporting-text"
+                  style="margin-top: 0.5rem; font-size: var(--small-size)"
+                >
+                  Core money management remains anchored by Gradient, with
+                  disciplined risk scoring and active oversight.
+                </p>
+              </div>
+              <div>
+                <p
+                  style="
+                    font-size: var(--small-size);
+                    text-transform: uppercase;
+                    letter-spacing: 0.12em;
+                    color: var(--brand-red);
+                    font-weight: 600;
+                  "
+                >
+                  Core Investment Programs
+                </p>
+                <p
+                  class="supporting-text"
+                  style="margin-top: 0.5rem; font-size: var(--small-size)"
+                >
+                  Managed portfolios with a planning framework around
+                  them—retirement planning, tax awareness, and ongoing reviews.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================
+             PAGE 4: ANNUAL SERVICE REVIEW
+             Professional closing with contact information and logos.
+             =========================================== -->
+      <section class="slide alt-light theme-fit" data-title="Annual Review">
+        <div class="section-index">04</div>
+        <div class="deck-title">Annual Service Review</div>
+        <div class="slide-content">
+          <div
+            style="
+              max-width: min(92vw, 1100px);
+              margin: 0 auto;
+              display: grid;
+              gap: clamp(1rem, 2vh, 1.5rem);
+            "
+          >
+            <!-- Header -->
+            <div class="reveal" style="text-align: center">
+              <p class="eyebrow">Next Steps</p>
+              <h2
+                style="
+                  font-size: clamp(1.4rem, 3vw, 2.2rem);
+                  margin-top: 0.3rem;
+                "
+              >
+                Ready to review your financial future?
+              </h2>
+              <p
+                class="supporting-text"
+                style="
+                  margin-top: 0.5rem;
+                  max-width: 60ch;
+                  margin-left: auto;
+                  margin-right: auto;
+                "
+              >
+                Schedule your annual review or reach out to learn more about how
+                our co-advisory partnership can serve you.
+              </p>
+            </div>
+
+            <!-- Three Service Pillars -->
+            <div
+              class="reveal delay-1"
+              style="
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: clamp(0.75rem, 1.5vw, 1rem);
+              "
+            >
+              <article
+                style="
+                  background: var(--bg-primary);
+                  border: 1px solid var(--border-light);
+                  border-radius: 0.75rem;
+                  padding: clamp(0.75rem, 1.5vw, 1rem);
+                  box-shadow: var(--shadow-sm);
+                  text-align: center;
+                "
+              >
+                <span
+                  style="
+                    font-size: clamp(1.5rem, 3vw, 2rem);
+                    margin-bottom: 0.3rem;
+                    display: block;
+                  "
+                  >📊</span
+                >
+                <p
+                  style="
+                    font-size: var(--small-size);
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    color: var(--brand-red);
+                    font-weight: 600;
+                  "
+                >
+                  Review
+                </p>
+                <h3
+                  style="
+                    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+                    margin-top: 0.2rem;
+                  "
+                >
+                  Financial Overview
+                </h3>
+              </article>
+              <article
+                style="
+                  background: var(--bg-primary);
+                  border: 1px solid var(--border-light);
+                  border-radius: 0.75rem;
+                  padding: clamp(0.75rem, 1.5vw, 1rem);
+                  box-shadow: var(--shadow-sm);
+                  text-align: center;
+                "
+              >
+                <span
+                  style="
+                    font-size: clamp(1.5rem, 3vw, 2rem);
+                    margin-bottom: 0.3rem;
+                    display: block;
+                  "
+                  >🎯</span
+                >
+                <p
+                  style="
+                    font-size: var(--small-size);
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    color: var(--brand-red);
+                    font-weight: 600;
+                  "
+                >
+                  Align
+                </p>
+                <h3
+                  style="
+                    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+                    margin-top: 0.2rem;
+                  "
+                >
+                  Risk Assessment
+                </h3>
+              </article>
+              <article
+                style="
+                  background: var(--bg-primary);
+                  border: 1px solid var(--border-light);
+                  border-radius: 0.75rem;
+                  padding: clamp(0.75rem, 1.5vw, 1rem);
+                  box-shadow: var(--shadow-sm);
+                  text-align: center;
+                "
+              >
+                <span
+                  style="
+                    font-size: clamp(1.5rem, 3vw, 2rem);
+                    margin-bottom: 0.3rem;
+                    display: block;
+                  "
+                  >🚀</span
+                >
+                <p
+                  style="
+                    font-size: var(--small-size);
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    color: var(--brand-red);
+                    font-weight: 600;
+                  "
+                >
+                  Plan
+                </p>
+                <h3
+                  style="
+                    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+                    margin-top: 0.2rem;
+                  "
+                >
+                  Tax-Aware Strategy
+                </h3>
+              </article>
+            </div>
+
+            <!-- Contact Cards -->
+            <div
+              class="reveal delay-2"
+              style="
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: clamp(1rem, 2vw, 1.5rem);
+              "
+            >
+              <!-- Brokerage Specialists -->
+              <article
+                style="
+                  background: var(--bg-primary);
+                  border: 1px solid var(--border-light);
+                  border-radius: 1rem;
+                  padding: clamp(1rem, 2vw, 1.5rem);
+                  box-shadow: var(--shadow-md);
+                  display: grid;
+                  gap: 0.75rem;
+                  align-content: start;
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 0.75rem">
+                  <img
+                    src="assets/logo.png"
+                    alt="Brokerage Specialists"
+                    style="height: clamp(2rem, 4vw, 2.5rem); width: auto"
+                  />
+                  <div>
+                    <h3
+                      style="
+                        font-size: clamp(1rem, 1.6vw, 1.25rem);
+                        color: var(--text-primary);
+                      "
+                    >
+                      Brokerage Specialists
+                    </h3>
+                    <p
+                      style="
+                        font-size: var(--small-size);
+                        color: var(--text-secondary);
+                      "
+                    >
+                      Fee-Only Fiduciary Advisory
+                    </p>
+                  </div>
+                </div>
+                <div
+                  style="
+                    padding-top: 0.75rem;
+                    border-top: 1px solid var(--border-light);
+                    display: grid;
+                    gap: 0.5rem;
+                  "
+                >
+                  <a
+                    href="tel:3083980037"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.5rem;
+                      text-decoration: none;
+                      color: var(--text-primary);
+                      font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+                      font-weight: 500;
+                    "
+                  >
+                    <span style="color: var(--brand-red)">📞</span>
+                    <span style="font-family: var(--font-display)"
+                      >(308) 398-0037</span
+                    >
+                  </a>
+                  <a
+                    href="https://brokeragespecialists.com"
+                    target="_blank"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.5rem;
+                      text-decoration: none;
+                      color: var(--brand-red);
+                      font-size: var(--small-size);
+                    "
+                  >
+                    <span>🌐</span>
+                    <span>brokeragespecialists.com</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Fit Wealth Advisors -->
+              <article
+                style="
+                  background: var(--bg-primary);
+                  border: 1px solid var(--border-light);
+                  border-radius: 1rem;
+                  padding: clamp(1rem, 2vw, 1.5rem);
+                  box-shadow: var(--shadow-md);
+                  display: grid;
+                  gap: 0.75rem;
+                  align-content: start;
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 0.75rem">
+                  <div
+                    style="
+                      width: clamp(2rem, 4vw, 2.5rem);
+                      height: clamp(2rem, 4vw, 2.5rem);
+                      background: var(--brand-red);
+                      border-radius: 50%;
+                      display: grid;
+                      place-items: center;
+                      color: white;
+                      font-weight: bold;
+                      font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+                    "
+                  >
+                    FW
+                  </div>
+                  <div>
+                    <h3
+                      style="
+                        font-size: clamp(1rem, 1.6vw, 1.25rem);
+                        color: var(--text-primary);
+                      "
+                    >
+                      Fit Wealth Advisors
+                    </h3>
+                    <p
+                      style="
+                        font-size: var(--small-size);
+                        color: var(--text-secondary);
+                      "
+                    >
+                      Retirement & Tax Planning
+                    </p>
+                  </div>
+                </div>
+                <div
+                  style="
+                    padding-top: 0.75rem;
+                    border-top: 1px solid var(--border-light);
+                    display: grid;
+                    gap: 0.5rem;
+                  "
+                >
+                  <a
+                    href="tel:3083912937"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.5rem;
+                      text-decoration: none;
+                      color: var(--text-primary);
+                      font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+                      font-weight: 500;
+                    "
+                  >
+                    <span style="color: var(--brand-red)">📞</span>
+                    <span style="font-family: var(--font-display)"
+                      >(308) 391-2937</span
+                    >
+                  </a>
+                  <a
+                    href="https://www.fitwealthadvisors.com"
+                    target="_blank"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      gap: 0.5rem;
+                      text-decoration: none;
+                      color: var(--brand-red);
+                      font-size: var(--small-size);
+                    "
+                  >
+                    <span>🌐</span>
+                    <span>fitwealthadvisors.com</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div
+              class="reveal delay-3"
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: clamp(0.75rem, 1.5vw, 1rem);
+                justify-content: center;
+                margin-top: 0.5rem;
+              "
+            >
+              <a
+                class="action-button primary"
+                href="https://brokeragespecialists.com"
+                style="
+                  background: var(--brand-red);
+                  color: var(--text-white);
+                  padding: clamp(0.6rem, 1vw, 0.8rem) clamp(1.2rem, 2vw, 1.5rem);
+                  font-size: clamp(0.85rem, 1.3vw, 1rem);
+                "
+                >Schedule a Review</a
+              >
+              <a
+                class="action-button secondary"
+                href="https://www.fitwealthadvisors.com/"
+                style="
+                  padding: clamp(0.6rem, 1vw, 0.8rem) clamp(1.2rem, 2vw, 1.5rem);
+                  font-size: clamp(0.85rem, 1.3vw, 1rem);
+                "
+                >Learn More</a
+              >
+            </div>
+
+            <!-- Footer Note -->
+            <p
+              class="reveal delay-3"
+              style="
+                text-align: center;
+                font-size: var(--small-size);
+                color: var(--text-muted);
+                margin-top: 0.5rem;
+              "
+            >
+              Co-advisory services designed for continuity, clarity, and your
+              long-term success
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           Keyboard, wheel, touch, observer, progress, and nav dots.
+           =========================================== */
+      class SlidePresentation {
+        constructor() {
+          this.slides = Array.from(document.querySelectorAll(".slide"));
+          this.progressBar = document.getElementById("progressBar");
+          this.navDotsContainer = document.getElementById("navDots");
+          this.currentSlide = 0;
+          this.totalSlides = this.slides.length;
+          this.scrollLock = false;
+          this.touchStartY = 0;
+          this.touchEndY = 0;
+
+          this.setupObserver();
+          this.setupNavDots();
+          this.setupKeyboardNav();
+          this.setupWheelNav();
+          this.setupTouchNav();
+          this.updateProgressBar(0);
+        }
+
+        setupObserver() {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                  return;
+                }
+
+                const index = this.slides.indexOf(entry.target);
+                if (index === -1) {
+                  return;
+                }
+
+                entry.target.classList.add("visible");
+                this.currentSlide = index;
+                this.updateProgressBar(index);
+                this.updateNavDots(index);
+              });
+            },
+            {
+              threshold: 0.56,
+            },
+          );
+
+          this.slides.forEach((slide) => observer.observe(slide));
+        }
+
+        setupNavDots() {
+          this.navDotsContainer.innerHTML = "";
+
+          this.slides.forEach((slide, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "nav-dot";
+            button.setAttribute(
+              "aria-label",
+              `Go to slide ${index + 1}: ${slide.dataset.title || "Slide"}`,
+            );
+            button.addEventListener("click", () => this.goToSlide(index));
+            this.navDotsContainer.appendChild(button);
+          });
+
+          this.navDots = Array.from(
+            this.navDotsContainer.querySelectorAll(".nav-dot"),
+          );
+          this.updateNavDots(0);
+        }
+
+        setupKeyboardNav() {
+          document.addEventListener("keydown", (event) => {
+            const key = event.key;
+            if (
+              [
+                "ArrowDown",
+                "ArrowRight",
+                " ",
+                "PageDown",
+                "ArrowUp",
+                "ArrowLeft",
+                "PageUp",
+                "Home",
+                "End",
+              ].includes(key)
+            ) {
+              event.preventDefault();
+            }
+
+            if (
+              key === "ArrowDown" ||
+              key === "ArrowRight" ||
+              key === " " ||
+              key === "PageDown"
+            ) {
+              this.nextSlide();
+            }
+            if (key === "ArrowUp" || key === "ArrowLeft" || key === "PageUp") {
+              this.prevSlide();
+            }
+            if (key === "Home") {
+              this.goToSlide(0);
+            }
+            if (key === "End") {
+              this.goToSlide(this.totalSlides - 1);
+            }
+          });
+        }
+
+        setupWheelNav() {
+          window.addEventListener(
+            "wheel",
+            (event) => {
+              if (this.scrollLock) {
+                return;
+              }
+
+              this.scrollLock = true;
+              window.setTimeout(() => {
+                this.scrollLock = false;
+              }, 750);
+
+              if (event.deltaY > 0) {
+                this.nextSlide();
+              } else if (event.deltaY < 0) {
+                this.prevSlide();
+              }
+            },
+            { passive: true },
+          );
+        }
+
+        setupTouchNav() {
+          document.addEventListener(
+            "touchstart",
+            (event) => {
+              this.touchStartY = event.changedTouches[0].screenY;
+            },
+            { passive: true },
+          );
+
+          document.addEventListener(
+            "touchend",
+            (event) => {
+              this.touchEndY = event.changedTouches[0].screenY;
+              const delta = this.touchStartY - this.touchEndY;
+
+              if (Math.abs(delta) < 45) {
+                return;
+              }
+
+              if (delta > 0) {
+                this.nextSlide();
+              } else {
+                this.prevSlide();
+              }
+            },
+            { passive: true },
+          );
+        }
+
+        updateProgressBar(index) {
+          const progress = ((index + 1) / this.totalSlides) * 100;
+          this.progressBar.style.width = `${progress}%`;
+        }
+
+        updateNavDots(index) {
+          if (!this.navDots) {
+            return;
+          }
+
+          this.navDots.forEach((dot, dotIndex) => {
+            dot.classList.toggle("active", dotIndex === index);
+          });
+        }
+
+        nextSlide() {
+          if (this.currentSlide < this.totalSlides - 1) {
+            this.goToSlide(this.currentSlide + 1);
+          }
+        }
+
+        prevSlide() {
+          if (this.currentSlide > 0) {
+            this.goToSlide(this.currentSlide - 1);
+          }
+        }
+
+        goToSlide(index) {
+          const slide = this.slides[index];
+          if (!slide) {
+            return;
+          }
+
+          slide.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+            block: "start",
+          });
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        new SlidePresentation();
+      });
+    </script>
+  </body>
+</html>
